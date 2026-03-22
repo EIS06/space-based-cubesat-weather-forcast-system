@@ -25,9 +25,9 @@ function buildSensorResponse() {
   };
 }
 
-// 🔌 Setup Serial Port (CHANGE COM PORT)
+// Setup Serial Port
 const port = new SerialPort({
-  path: "COM9",   // 👉 change this
+  path: "COM9",
   baudRate: 9600,
   autoOpen: false,
 });
@@ -36,13 +36,13 @@ port.open((err) => {
   if (err) {
     serialConnected = false;
     serialError = err.message;
-    console.log("❌ Failed to open serial port:", err.message);
+    console.log("Failed to open serial port:", err.message);
     return;
   }
 
   serialConnected = true;
   serialError = null;
-  console.log("✅ Serial port opened");
+  console.log("Serial port opened");
 });
 
 const parser = port.pipe(new ReadlineParser({ delimiter: "\n" }));
@@ -52,37 +52,37 @@ console.log("Listening to Arduino...");
 port.on("open", () => {
   serialConnected = true;
   serialError = null;
-  console.log("✅ Serial connection is active");
+  console.log("Serial connection is active");
 });
 
 port.on("error", (err) => {
   serialConnected = false;
   serialError = err.message;
-  console.log("❌ Serial error:", err.message);
+  console.log("Serial error:", err.message);
 });
 
 port.on("close", () => {
   serialConnected = false;
-  console.log("⚠️ Serial port closed");
+  console.log("Serial port closed");
 });
 
-// 📡 Read data from Arduino
+// Read data from Arduino
 parser.on("data", (data) => {
   try {
     const parsed = JSON.parse(data);
     latestData = parsed;
     lastUpdate = new Date().toISOString();
 
-    console.log("📥 Received from Arduino:", parsed);
+    console.log("Received from Arduino:", parsed);
   } catch (err) {
-    console.log("❌ Invalid JSON:", data);
+    console.log("Invalid JSON:", data);
   }
 });
 
-// 🌐 API endpoint
+// API endpoint
 app.get("/sensor", (req, res) => {
   const response = buildSensorResponse();
-  console.log("🌐 API HIT → Sending data:", response);
+  console.log("API HIT → Sending data:", response);
 
   res.type("application/json");
   res.json(response);
@@ -97,7 +97,7 @@ app.get("/health", (req, res) => {
   });
 });
 
-// 🚀 Start server
+// Start server
 app.listen(3000, () => {
   console.log("Server running at http://localhost:3000");
 });
