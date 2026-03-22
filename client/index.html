@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arduino Sensor Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-one"></div>
+    <div class="bg-glow bg-glow-two"></div>
+
+    <main class="dashboard">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">Live Telemetry Monitor</p>
+          <h1>Arduino Sensor Command Center</h1>
+          <p class="subtitle">
+            Real-time environmental and motion readings streamed from your backend.
+          </p>
+        </div>
+        <button id="refresh-btn" type="button" class="refresh-btn">Refresh now</button>
+      </section>
+
+      <section class="status-grid">
+        <article class="status-card panel">
+          <p class="label">Server</p>
+          <span id="server-status" class="badge warn">Checking...</span>
+        </article>
+
+        <article class="status-card panel">
+          <p class="label">Serial Port</p>
+          <span id="serial-status" class="badge warn">Checking...</span>
+        </article>
+
+        <article class="status-card panel">
+          <p class="label">Last Update</p>
+          <p id="last-update" class="meta-value">No data yet</p>
+        </article>
+
+        <article class="status-card panel">
+          <p class="label">Next Refresh</p>
+          <p id="next-refresh" class="meta-value">15s</p>
+        </article>
+      </section>
+
+      <section class="panel data-panel">
+        <div class="panel-head">
+          <h2>Sensor Metrics</h2>
+          <p class="panel-note">Values update automatically every 15 seconds.</p>
+        </div>
+
+        <div id="sensor-grid" class="sensor-grid">
+          <p class="empty-state">Waiting for data...</p>
+        </div>
+      </section>
+
+      <section class="panel raw-panel">
+        <div class="panel-head">
+          <h2>Raw JSON</h2>
+        </div>
+        <pre id="sensor-data" class="data-box">Loading...</pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
